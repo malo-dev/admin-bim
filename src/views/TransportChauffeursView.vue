@@ -3,6 +3,7 @@ import { computed, onMounted, ref } from 'vue'
 import apiClient from '@/api/client'
 import { useToast } from '@/composables/useToast'
 import SectionTabs from '@/components/SectionTabs.vue'
+import LiveRidesSection from '@/components/LiveRidesSection.vue'
 
 const toast = useToast()
 
@@ -304,7 +305,8 @@ async function confirmAssign() {
 const transportSectionTabs = [
   { key: 'drivers', label: 'Chauffeurs', icon: 'badge' },
   { key: 'pricing', label: 'Tarifs & gammes', icon: 'payments' },
-  { key: 'dispatch', label: 'Matching & dispatch', icon: 'route' }
+  { key: 'dispatch', label: 'Matching & dispatch', icon: 'route' },
+  { key: 'live', label: 'Suivi en direct', icon: 'my_location' }
 ]
 const transportSection = ref('drivers')
 
@@ -598,6 +600,9 @@ BIM Transport &amp; Mobilité Urbaine
 </div>
 </div>
 </section>
+
+<!-- SECTION 4: Suivi en direct (carte) -->
+<LiveRidesSection v-show="transportSection === 'live'" :active="transportSection === 'live'" :tier-label="tierLabel" @assign="openAssign" />
 </div>
 
 <!-- Dialog Nouveau chauffeur -->
@@ -681,7 +686,7 @@ BIM Transport &amp; Mobilité Urbaine
 <div v-for="c in sortedAvailableChauffeurs" :key="c.chauffeurId" class="flex items-center justify-between gap-2 rounded-lg border p-space-sm cursor-pointer" :class="selectedChauffeurId === c.chauffeurId ? 'border-primary bg-primary-fixed/30' : 'border-surface-container'" @click="selectedChauffeurId = c.chauffeurId">
 <div class="min-w-0">
 <div class="flex items-center gap-1.5 flex-wrap">
-<span class="font-body-sm text-body-sm font-medium truncate">{{ c.user?.username ?? 'Chauffeur' }}</span>
+<span class="font-body-sm text-body-sm font-medium truncate">{{ c.fullname ?? c.user?.username ?? 'Chauffeur' }}</span>
 <span class="px-1.5 py-0.2 rounded text-[10px] font-semibold" :class="c.isOnline ? 'bg-primary-fixed text-primary' : 'bg-surface-container text-secondary'">{{ c.isOnline ? 'En ligne' : 'Hors ligne' }}</span>
 <span v-if="proximityLabel(c.distanceKm)" class="px-1.5 py-0.2 rounded text-[10px] font-semibold bg-secondary-container text-on-secondary-fixed">{{ proximityLabel(c.distanceKm) }}</span>
 </div>
