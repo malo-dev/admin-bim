@@ -76,7 +76,7 @@ function pushRide(reset = false) {
       reset,
       status: r?.status ?? '',
       pickupLabel: r ? passengerName(r.passenger) : '',
-      destLabel: r ? 'Arrivée' : '',
+      destLabel: r ? (String(r.destinationAddress || '').split(',')[0].trim().slice(0, 30) || 'Arrivée') : '',
       carLabel: r?.chauffeur ? chauffeurName(r.chauffeur) : '',
       pickup: r ? point(r.pickupLat, r.pickupLng) : null,
       dest: r ? point(r.destinationLat, r.destinationLng) : null,
